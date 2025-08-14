@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Algo Trading Backtester</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+</head>
+<body>
+    <h1>Algo Trading Backtester</h1>
+    <p>Enter a stock ticker to backtest the simple percentage change strategy.</p>
+    <p><strong>Note:</strong> Currently, only 'INFY.NS' is supported due to environment limitations.</p>
+
+    <form method="POST">
+        <label for="ticker">Stock Ticker:</label>
+        <input type="text" id="ticker" name="ticker" value="INFY.NS" required>
+        <button type="submit">Run Backtest</button>
+    </form>
+
+    {% if results %}
+    <hr>
+    <h2>Backtest Results for {{ ticker }}</h2>
+    <h3>Initial Cash: ${{ initial_cash | round(2) }}</h3>
+    <h3>Final Portfolio Value: ${{ results.final_portfolio_value | round(2) }}</h3>
+    <h3>Total Return: {{ results.total_return_pct | round(2) }}%</h3>
+
+    <h3>Performance Data:</h3>
+    <div style="overflow-x:auto;">
+        {{ results.performance_df.to_html() | safe }}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <hr>
+    <h2 style="color: red;">Error</h2>
+    <p>{{ error }}</p>
+    {% endif %}
+
+</body>
+</html>
